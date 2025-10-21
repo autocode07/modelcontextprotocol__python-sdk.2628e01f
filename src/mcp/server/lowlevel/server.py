@@ -154,8 +154,6 @@ class Server(Generic[LifespanResultT]):
                 from importlib.metadata import version
 
                 v = version(package)
-                if v is not None:
-                    return v
             except Exception:
                 pass
 
