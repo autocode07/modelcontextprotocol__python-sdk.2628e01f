@@ -231,16 +231,12 @@ class Server(Generic[LifespanResultT]):
         return decorator
 
     def get_prompt(self):
-        def decorator(
-            func: Callable[
-                [str, dict[str, str] | None], Awaitable[types.GetPromptResult]
-            ],
-        ):
+        def decorator(func: Callable[[str, dict[str, str] | None], Awaitable[types.GetPromptResult]]):
             logger.debug("Registering handler for GetPromptRequest")
 
             async def handler(req: types.GetPromptRequest):
-                prompt_get = await func(req.params.name, req.params.arguments)
-                return types.ServerResult(prompt_get)
+                result = await func(req.params.name, req.params.arguments)
+                return types.ServerResult(result)
 
             self.request_handlers[types.GetPromptRequest] = handler
             return func
