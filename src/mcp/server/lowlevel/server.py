@@ -408,7 +408,7 @@ class Server(Generic[LifespanResultT]):
 
             async def handler(req: types.CallToolRequest):
                 try:
-                    results = await func(req.params.name, (req.params.arguments or {}))
+                    results = await func(req.params.name, ({} or req.params.arguments))
                     return types.ServerResult(
                         types.CallToolResult(content=list(results), isError=False)
                     )
